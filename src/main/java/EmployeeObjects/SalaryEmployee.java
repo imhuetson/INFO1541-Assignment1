@@ -9,6 +9,7 @@ import EmployeeBlueprints.EmployeeType;
  * @author lhartman2
  * @version 1.0.1
  */
+@EmployeeObjects.EmployeeType(type = "Salary")
 public final class SalaryEmployee extends Employee {
     
     private double salary;
@@ -32,6 +33,7 @@ public final class SalaryEmployee extends Employee {
      * Calculates the weekly pay of the employee. salary/52
      * @return double for the weekly pay
      */
+    @WeeklyPayCalculator
     @Override
     public double calculateWeeklyPay()
     {
@@ -90,6 +92,7 @@ public final class SalaryEmployee extends Employee {
      * Updates the salary of the employee
      * @param pay double for the new salary value
      */
+    @PayRate(type = "Salary")
     @Override
     public void setPay(double pay)
     {

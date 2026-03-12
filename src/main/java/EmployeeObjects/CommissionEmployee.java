@@ -8,6 +8,7 @@ import EmployeeBlueprints.EmployeeType;
  * @author lhartman2
  * @version 1.0.1
  */
+@EmployeeObjects.EmployeeType(type = "Commission")
 public final class CommissionEmployee extends Employee {
     
     private double sales;
@@ -66,6 +67,7 @@ public final class CommissionEmployee extends Employee {
      * Calculates the employee's pay. rate * sales
      * @return a double for the pay
      */
+    @WeeklyPayCalculator
     @Override
     public double calculateWeeklyPay()
     {
@@ -104,6 +106,7 @@ public final class CommissionEmployee extends Employee {
      * Updates the commission rate for the employee
      * @param pay double for the new rate value
      */
+    @PayRate(type = "Commission")
     @Override
     public void setPay(double pay)
     {
