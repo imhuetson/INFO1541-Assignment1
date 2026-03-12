@@ -63,7 +63,8 @@ public final class SalaryEmployee extends Employee {
     @Override
     public double holidayBonus()
     {
-        return salary * .03365;
+        double bonus = salary * 0.03365;
+        return Math.round(bonus * 100.0) / 100.0;
     }
 
     /**
